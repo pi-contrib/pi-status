@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/pi-contrib/pi-status/compare/v0.3.2...v0.4.0) (2026-12-02)
+
+
+### Features
+
+* **footer:** show provider before model ([e53b398](https://github.com/pi-contrib/pi-status/commit/e53b39820fbe854151d3d44ccf3cf7726e1a6ca2))
+
 ## [0.3.2](https://github.com/pi-contrib/pi-status/compare/v0.3.1...v0.3.2) (2026-11-28)
 
 
