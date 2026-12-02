@@ -152,7 +152,7 @@ test("formats sub-cent, standard, subscription, and invalid costs", () => {
   assert.equal((over.match(/⣿/gu) ?? []).length, 10);
 });
 
-test("renders model before humanized provider and thinking level", () => {
+test("renders humanized provider before accented model and thinking level", () => {
   const withBoth = format(
     {
       ...baseState,
@@ -165,7 +165,11 @@ test("renders model before humanized provider and thinking level", () => {
   );
   assert.match(
     withBoth,
-    /accent:Claude Sonnet 4\.5 muted:\(OpenRouter\)borderMuted: · thinkingXhigh:x-high/,
+    /muted:OpenRouter \(accent:Claude Sonnet 4\.5muted:\)borderMuted: · thinkingXhigh:x-high/,
+  );
+  assert.match(
+    format({ ...baseState, provider: "openrouter" }, 300, plain),
+    /OpenRouter \(GPT-6 Sol\)/,
   );
 
   const offThinking = format(
@@ -428,7 +432,7 @@ test("tracks session switches, guards aborted usage, and skips non-TUI modes", (
   assert.match(initialLines[0] ?? "", /25%/);
   assert.doesNotMatch(initialLines[0] ?? "", /2\.5k\/10k/);
   assert.match(initialLines[0] ?? "", /~\$0\.30 · subscription/);
-  assert.match(initialLines[0] ?? "", /Test Model \(OpenAI Codex\) · high/);
+  assert.match(initialLines[0] ?? "", /OpenAI Codex \(Test Model\) · high/);
   assert.match(initialLines[1] ?? "", /active job/);
   assert.equal(traversals, 1);
 
@@ -442,7 +446,7 @@ test("tracks session switches, guards aborted usage, and skips non-TUI modes", (
   assert.equal(renderRequests, 1);
   assert.match(
     footer.render(160)[0] ?? "",
-    /Test Model \(OpenAI Codex\) · low/,
+    /OpenAI Codex \(Test Model\) · low/,
   );
 
   // Switching to a new empty session with the same leafId (null -> null) invalidates via sessionId
