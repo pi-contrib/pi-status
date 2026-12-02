@@ -295,7 +295,7 @@ export function format(state: State, width: number, paint: Paint): string {
 
   const modelBare = paint("accent", cleanModel);
   const modelWithProvider = cleanProvider
-    ? `${modelBare} ${paint("muted", `(${cleanProvider})`)}`
+    ? `${paint("muted", `${cleanProvider} (`)}${modelBare}${paint("muted", ")")}`
     : modelBare;
   const thinkingSuffix = activeThinking
     ? `${dot}${paint(THINKING_COLORS[activeThinking], formatThinkingLevel(activeThinking))}`
